@@ -113,7 +113,7 @@ export default function StoryScroll() {
             ease: "none",
           })
             .to(can.current, { duration: 20 })
-            .to(can.current, { x: 0, y: "3vh", scale: desktop ? 0.7 : 0.5, duration: 100, ease: "none" });
+            .to(can.current, { x: 0, y: "4vh", scale: desktop ? 1.4 : 1, duration: 100, ease: "none" });
         },
       );
 
@@ -237,14 +237,14 @@ export default function StoryScroll() {
 
       {/* TASTING */}
       <section className="relative h-[100svh] min-h-[640px] overflow-hidden bg-paper">
-        <div className="absolute inset-x-0 top-20 text-center md:top-24">
+        <div className="absolute inset-x-0 top-20 z-30 text-center md:top-24">
           <p className="eyebrow">Notas de cata</p>
           <h2 className="font-display mt-3 text-[36px] font-medium md:text-[52px]">Sabe a lo que es.</h2>
         </div>
         {notes[f.id].map((n, i) => (
           <div
             key={n.t}
-            className={`blob absolute flex aspect-[1.15] w-[38vw] max-w-[250px] flex-col items-center justify-center p-4 text-center md:p-6 ${["left-[3%] top-[30%] md:left-[13%] md:top-[24%]", "right-[3%] top-[30%] md:right-[13%] md:top-[24%]", "left-[3%] bottom-[16%] md:left-[16%] md:bottom-[14%]", "right-[3%] bottom-[16%] md:right-[16%] md:bottom-[14%]"][i]}`}
+            className={`blob absolute z-30 flex aspect-[1.15] w-[38vw] max-w-[250px] flex-col items-center justify-center p-4 text-center md:p-6 ${["left-[3%] top-[30%] md:left-[13%] md:top-[24%]", "right-[3%] top-[30%] md:right-[13%] md:top-[24%]", "left-[3%] bottom-[16%] md:left-[16%] md:bottom-[14%]", "right-[3%] bottom-[16%] md:right-[16%] md:bottom-[14%]"][i]}`}
             style={{
               backgroundColor: n.bg,
               borderRadius: ["58% 42% 50% 50% / 52% 48% 52% 48%", "45% 55% 42% 58% / 50% 46% 54% 50%", "52% 48% 60% 40% / 44% 56% 44% 56%", "40% 60% 48% 52% / 58% 42% 58% 42%"][i],
@@ -274,7 +274,7 @@ export default function StoryScroll() {
       </section>
 
       {/* SHARED CAN */}
-      <div className="pointer-events-none absolute inset-0 z-20">
+      <div className="pointer-events-none absolute inset-0 z-20 overflow-clip">
         <div className="sticky top-0 flex h-[100svh] items-center justify-center">
           <div ref={can} className="relative h-[74vh] max-h-[720px] min-h-[440px] aspect-[510/1402]">
             <div ref={tilt} className="relative h-full w-full">
