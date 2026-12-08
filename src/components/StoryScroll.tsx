@@ -276,7 +276,7 @@ export default function StoryScroll() {
       {/* SHARED CAN */}
       <div className="pointer-events-none absolute inset-0 z-20">
         <div className="sticky top-0 flex h-[100svh] items-center justify-center">
-          <div ref={can} className="relative h-[64vh] max-h-[620px] min-h-[380px] aspect-[510/1402]">
+          <div ref={can} className="relative h-[74vh] max-h-[720px] min-h-[440px] aspect-[510/1402]">
             <div ref={tilt} className="relative h-full w-full">
               <Can3D state={canState} alt={`Lata Alma Pura ${f.name}`} className="h-full w-full" />
             </div>

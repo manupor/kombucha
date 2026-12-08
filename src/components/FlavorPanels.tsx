@@ -53,7 +53,7 @@ export default function FlavorPanels() {
               <p className="mt-3 text-[14px] text-ink/75">{f.tagline}</p>
               <a href="#tienda" className="mt-5 inline-flex rounded-full bg-ink px-5 py-2.5 text-[13px] text-paper">Lo quiero →</a>
             </div>
-            <div className="fp-can z-10 order-1 mx-auto aspect-[510/1402] h-[46vh] md:order-2 md:h-[66vh]">
+            <div className="fp-can z-10 order-1 mx-auto aspect-[510/1402] h-[53vh] md:order-2 md:h-[76vh]">
               <Can3D state={cans.current[i]} alt={`Lata ${f.name}`} className="h-full w-full" />
             </div>
             <dl className="z-10 order-3 hidden w-64 justify-self-end text-[12px] md:block">
