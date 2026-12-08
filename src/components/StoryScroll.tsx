@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { flavors } from "@/lib/content";
 import Ink from "./Ink";
+import Can3D, { type CanState } from "./Can3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,6 +38,32 @@ export default function StoryScroll() {
   const wrap = useRef<HTMLDivElement>(null);
   const can = useRef<HTMLDivElement>(null);
   const tilt = useRef<HTMLDivElement>(null);
+  const canState = useRef<CanState>({ spin: 0, tilt: 0.06, idx: 0 });
+  const motion = useRef({ scroll: 0, flip: 0, px: 0, py: 0 });
+  const applyCan = () => {
+    const m = motion.current;
+    canState.current.spin = m.scroll + m.flip + m.px * 0.5;
+    canState.current.tilt = 0.06 + m.py * 0.12;
+  };
+  const firstIdx = useRef(true);
+
+  useEffect(() => {
+    if (firstIdx.current) {
+      firstIdx.current = false;
+      return;
+    }
+    const m = motion.current;
+    const target = Math.round(m.flip / (Math.PI * 2) + 1) * Math.PI * 2;
+    const tw = gsap.to(m, { flip: target, duration: 1.4, ease: "power3.inOut", onUpdate: applyCan });
+    const swap = gsap.delayedCall(0.6, () => {
+      canState.current.idx = idx;
+    });
+    return () => {
+      tw.kill();
+      swap.kill();
+      canState.current.idx = idx;
+    };
+  }, [idx]);
 
   useEffect(() => {
     if (paused) return;
@@ -50,7 +77,8 @@ export default function StoryScroll() {
     const move = (e: PointerEvent) => {
       const x = e.clientX / window.innerWidth - 0.5;
       const y = e.clientY / window.innerHeight - 0.5;
-      gsap.to(el, { x: x * 30, y: y * 20, rotateY: x * 14, duration: 1.2, ease: "power3.out" });
+      gsap.to(el, { x: x * 30, y: y * 20, duration: 1.2, ease: "power3.out" });
+      gsap.to(motion.current, { px: x, py: y, duration: 1.2, ease: "power3.out", onUpdate: applyCan });
     };
     window.addEventListener("pointermove", move);
     return () => window.removeEventListener("pointermove", move);
@@ -64,7 +92,16 @@ export default function StoryScroll() {
         (c) => {
           const desktop = c.conditions?.desktop;
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: wrap.current, start: "top top", end: "bottom bottom", scrub: 0.8 },
+            scrollTrigger: {
+              trigger: wrap.current,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.8,
+              onUpdate: (self) => {
+                motion.current.scroll = self.progress * Math.PI * 4;
+                applyCan();
+              },
+            },
           });
           gsap.set(can.current, { xPercent: 0, rotate: 12, scale: 1 });
           tl.to(can.current, {
@@ -240,17 +277,8 @@ export default function StoryScroll() {
       <div className="pointer-events-none absolute inset-0 z-20">
         <div className="sticky top-0 flex h-[100svh] items-center justify-center">
           <div ref={can} className="relative h-[64vh] max-h-[620px] min-h-[380px] aspect-[510/1402]">
-            <div ref={tilt} className="relative h-full w-full [transform-style:preserve-3d]">
-              {flavors.map((fl, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={fl.id}
-                  src={fl.can}
-                  alt={`Lata Alma Pura ${fl.name}`}
-                  className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_40px_40px_rgba(27,26,22,0.28)] transition-all duration-700"
-                  style={{ opacity: i === idx ? 1 : 0, transform: i === idx ? "translateY(0)" : "translateY(30px) rotate(-6deg)" }}
-                />
-              ))}
+            <div ref={tilt} className="relative h-full w-full">
+              <Can3D state={canState} alt={`Lata Alma Pura ${f.name}`} className="h-full w-full" />
             </div>
           </div>
         </div>

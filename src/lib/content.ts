@@ -7,6 +7,7 @@ export type Flavor = {
   tagline: string;
   can: string;
   canBack: string;
+  label: string;
   bg: string;
   accent: string;
   soft: string;
@@ -26,6 +27,7 @@ export const flavors: Flavor[] = [
     tagline: "Floral, ácida y profunda, con el perfume tropical del maracuyá.",
     can: "/img/can-jamaica.webp",
     canBack: "/img/can-jamaica-back.webp",
+    label: "/img/label-jamaica.webp",
     bg: "#F4C9D7",
     accent: "#A0184E",
     soft: "#F9E1E8",
@@ -55,6 +57,7 @@ export const flavors: Flavor[] = [
     tagline: "Dulce, luminosa y herbal, con un final cálido de cardamomo.",
     can: "/img/can-mango.webp",
     canBack: "/img/can-mango-back.webp",
+    label: "/img/label-mango.webp",
     bg: "#F8D7B4",
     accent: "#E07A3C",
     soft: "#FBE9D6",

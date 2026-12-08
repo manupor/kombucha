@@ -4,17 +4,28 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { flavors } from "@/lib/content";
 import Ink from "./Ink";
+import Can3D, { type CanState } from "./Can3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function FlavorPanels() {
   const root = useRef<HTMLDivElement>(null);
+  const cans = useRef(flavors.map((_, i) => ({ current: { spin: -Math.PI, tilt: 0.05, idx: i } as CanState })));
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".fp").forEach((p) => {
+      gsap.utils.toArray<HTMLElement>(".fp").forEach((p, i) => {
         const can = p.querySelector(".fp-can");
         const word = p.querySelector(".fp-word");
         gsap.fromTo(can, { y: 160, rotate: -4 }, { y: -40, rotate: 14, ease: "none", scrollTrigger: { trigger: p, start: "top bottom", end: "bottom top", scrub: true } });
+        ScrollTrigger.create({
+          trigger: p,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+          onUpdate: (self) => {
+            cans.current[i].current.spin = (self.progress - 0.5) * Math.PI * 2;
+          },
+        });
         gsap.fromTo(word, { xPercent: 8 }, { xPercent: -8, ease: "none", scrollTrigger: { trigger: p, start: "top bottom", end: "bottom top", scrub: true } });
       });
     }, root);
@@ -42,8 +53,9 @@ export default function FlavorPanels() {
               <p className="mt-3 text-[14px] text-ink/75">{f.tagline}</p>
               <a href="#tienda" className="mt-5 inline-flex rounded-full bg-ink px-5 py-2.5 text-[13px] text-paper">Lo quiero →</a>
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={f.can} alt={`Lata ${f.name}`} className="fp-can z-10 order-1 mx-auto h-[46vh] drop-shadow-[0_40px_40px_rgba(27,26,22,0.3)] md:order-2 md:h-[66vh]" />
+            <div className="fp-can z-10 order-1 mx-auto aspect-[510/1402] h-[46vh] md:order-2 md:h-[66vh]">
+              <Can3D state={cans.current[i]} alt={`Lata ${f.name}`} className="h-full w-full" />
+            </div>
             <dl className="z-10 order-3 hidden w-64 justify-self-end text-[12px] md:block">
               {f.stats.map((s) => (
                 <div key={s.label} className="flex justify-between border-t border-ink/30 py-2">
