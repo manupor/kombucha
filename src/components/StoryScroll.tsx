@@ -117,6 +117,12 @@ export default function StoryScroll() {
         },
       );
 
+      gsap.to(tilt.current, {
+        opacity: 0,
+        ease: "none",
+        scrollTrigger: { trigger: wrap.current, start: "bottom bottom", end: "bottom 55%", scrub: true },
+      });
+
       gsap.utils.toArray<HTMLElement>(".fw").forEach((w) => {
         gsap.fromTo(
           w,
