@@ -46,3 +46,13 @@ html.lenis, html.lenis body { height: auto; }
   10% { opacity: 1; }
   100% { transform: translateY(-120vh) translateX(20px); opacity: 0; }
 }
+
+html.menu-open { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
